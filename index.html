@@ -315,6 +315,11 @@
             #report-view {
                 display: block !important;
             }
+
+            /* Ocultar la vista embebida al imprimir */
+            #general-report-view {
+                display: none !important;
+            }
             
             /* Para imprimir solo gráficos */
             .print-graph-only .no-print-graph {
@@ -324,6 +329,45 @@
             .print-graph-only .print-graph {
                 display: block !important;
             }
+        }
+
+        /* --- NUEVO: Vista de Reporte General Total (iframe) --- */
+        .general-report-frame {
+            width: 100%;
+            border: 0;
+            display: block;
+            height: 78vh;
+            min-height: 420px;
+            background: #ffffff;
+        }
+
+        @media (max-width: 768px) {
+            .general-report-frame {
+                height: 72vh;
+                min-height: 360px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .general-report-frame {
+                height: 68vh;
+                min-height: 320px;
+            }
+        }
+
+        /* Contenedor de navegación scrollable en pantallas pequeñas */
+        .nav-scroll {
+            overflow-x: auto;
+            overflow-y: hidden;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+        }
+        .nav-scroll::-webkit-scrollbar {
+            height: 3px;
+        }
+        .nav-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
         }
     </style>
 
@@ -513,8 +557,8 @@
     <div id="app-container" class="hidden">
         <!-- Header y Navegación -->
         <header class="bg-white shadow-md sticky top-0 z-50">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-                <div class="flex items-center space-x-3">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 sm:py-4 flex justify-between items-center gap-2">
+                <div class="flex items-center space-x-3 flex-shrink-0">
                     <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white text-xl">
                         <i class="fas fa-wallet"></i>
                     </div>
@@ -523,27 +567,31 @@
                         <p class="text-xs text-gray-500">Gestión Contable del Hogar</p>
                     </div>
                 </div>
-                <div class="flex space-x-2 sm:space-x-4">
-                    <button id="nav-dashboard" class="nav-btn bg-primary text-white px-3 py-2 rounded-lg text-sm font-medium transition-all hover:bg-primary-dark flex items-center space-x-2" onclick="showView('dashboard')">
+                <div class="flex space-x-1 sm:space-x-3 md:space-x-4 min-w-0 nav-scroll pb-0.5">
+                    <button id="nav-dashboard" class="nav-btn bg-primary text-white px-3 py-2 rounded-lg text-sm font-medium transition-all hover:bg-primary-dark flex items-center space-x-2 flex-shrink-0" onclick="showView('dashboard')">
                         <i class="fas fa-home"></i> <span class="hidden sm:inline">Inicio</span>
                     </button>
-                    <button id="nav-add" class="nav-btn text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center space-x-2" onclick="showView('add')">
+                    <button id="nav-add" class="nav-btn text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center space-x-2 flex-shrink-0" onclick="showView('add')">
                         <i class="fas fa-plus-circle"></i> <span class="hidden sm:inline">Nueva</span>
                     </button>
-                    <button id="nav-transactions" class="nav-btn text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center space-x-2" onclick="showView('transactions')">
+                    <button id="nav-transactions" class="nav-btn text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center space-x-2 flex-shrink-0" onclick="showView('transactions')">
                         <i class="fas fa-history"></i> <span class="hidden sm:inline">Historial</span>
                     </button>
-                    <button id="nav-report" class="nav-btn text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center space-x-2" onclick="showView('report')">
+                    <button id="nav-report" class="nav-btn text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center space-x-2 flex-shrink-0" onclick="showView('report')">
                         <i class="fas fa-chart-pie"></i> <span class="hidden sm:inline">Reportes</span>
                     </button>
-                    <button id="logout-btn" class="nav-btn text-gray-600 hover:bg-red-50 hover:text-red-600 px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center space-x-2" onclick="showLogoutAlert()">
+                    <!-- NUEVO BOTÓN: Reporte General Total (entre Reportes y Salir) -->
+                    <button id="nav-general-report" class="nav-btn text-gray-600 hover:bg-gray-100 px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center space-x-2 flex-shrink-0" onclick="showGeneralReport()" title="Reporte General Total">
+                        <i class="fas fa-file-invoice-dollar"></i> <span class="hidden lg:inline whitespace-nowrap">Reporte General Total</span>
+                    </button>
+                    <button id="logout-btn" class="nav-btn text-gray-600 hover:bg-red-50 hover:text-red-600 px-3 py-2 rounded-lg text-sm font-medium transition-all flex items-center space-x-2 flex-shrink-0" onclick="showLogoutAlert()">
                         <i class="fas fa-sign-out-alt"></i> <span class="hidden sm:inline">Salir</span>
                     </button>
                 </div>
             </div>
         </header>
 
-        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
             
             <!-- Dashboard View (Inicio) -->
             <div id="dashboard-view" class="view active">
@@ -843,6 +891,38 @@
                     </div>
                 </div>
             </div>
+
+            <!-- NUEVO: General Report View (Reporte General Total embebido) -->
+            <div id="general-report-view" class="view">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+                    <h2 class="text-2xl sm:text-3xl font-bold text-gray-900 flex items-center space-x-3">
+                        <i class="fas fa-file-invoice-dollar text-primary"></i> <span>Reporte General Total</span>
+                    </h2>
+                    <button onclick="closeGeneralReport()" class="bg-primary text-white px-4 py-2 rounded-lg font-medium hover:bg-primary-dark transition-colors flex items-center justify-center space-x-2 no-print">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Volver a la App</span>
+                    </button>
+                </div>
+
+                <div class="bg-white rounded-xl card-shadow overflow-hidden">
+                    <iframe
+                        id="general-report-iframe"
+                        title="Reporte General Total"
+                        class="general-report-frame"
+                        loading="lazy"
+                        referrerpolicy="no-referrer"
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <!-- Botón de regreso inferior, útil en móviles largos -->
+                <div class="mt-4 flex justify-center sm:justify-end no-print">
+                    <button onclick="closeGeneralReport()" class="bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-medium hover:bg-gray-300 transition-colors flex items-center space-x-2">
+                        <i class="fas fa-arrow-left"></i>
+                        <span>Volver a la App</span>
+                    </button>
+                </div>
+            </div>
         </main>
 
         <!-- Notificaciones -->
@@ -869,6 +949,9 @@
 
         // Variables para eliminación de transacción
         let transactionToDelete = { id: null, type: null };
+
+        // URL del Reporte General Total
+        const GENERAL_REPORT_URL = 'https://app-fioravante.github.io/finanzas/reportefinanza';
 
         // Categorías predefinidas
         const categories = {
@@ -1312,6 +1395,51 @@
             } else if (viewId === 'report') {
                 generateReport();
             }
+
+            // Scroll al inicio al cambiar de vista (útil en móvil)
+            try {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (e) {
+                window.scrollTo(0, 0);
+            }
+        }
+
+        // --- NUEVO: Reporte General Total (iframe embebido) ---
+        function showGeneralReport() {
+            // Activar vista
+            document.querySelectorAll('.view').forEach(view => {
+                view.classList.remove('active');
+            });
+            document.getElementById('general-report-view').classList.add('active');
+
+            // Actualizar estado de botones de navegación
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-primary', 'text-white', 'hover:bg-primary-dark');
+                btn.classList.add('text-gray-600', 'hover:bg-gray-100');
+            });
+            const activeBtn = document.getElementById('nav-general-report');
+            if (activeBtn) {
+                activeBtn.classList.remove('text-gray-600', 'hover:bg-gray-100');
+                activeBtn.classList.add('bg-primary', 'text-white', 'hover:bg-primary-dark');
+            }
+
+            // Cargar el iframe solo la primera vez (lazy)
+            const iframe = document.getElementById('general-report-iframe');
+            if (iframe && !iframe.getAttribute('src')) {
+                iframe.setAttribute('src', GENERAL_REPORT_URL);
+            }
+
+            // Scroll al inicio
+            try {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (e) {
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function closeGeneralReport() {
+            // Regresar al dashboard (pantalla normal de la app)
+            showView('dashboard');
         }
 
         function selectTransactionType(type) {
