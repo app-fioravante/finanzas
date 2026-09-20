@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📊 Reporte General - Finanzas Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } }
+        }
+    </script>
+
+    <style>
+        * { -webkit-tap-highlight-color: transparent; }
+        html { font-size: 15px; }
+        @media (min-width: 768px) { html { font-size: 16px; } }
+
+        body {
+            background: #f1f5f9;
+            background-image:
+                radial-gradient(circle at 10% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 100%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: #1e293b;
+        }
+
+        .card-modern {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+        .card-modern:hover {
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.1);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-card {
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+            color: white;
+        }
+        .stat-card:hover { transform: translateY(-4px); }
+
+        .btn-modern {
+            padding: 0.65rem 1.2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            border: none;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            color: white;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4); }
+        .btn-secondary {
+            background: #f8fafc;
+            color: #334155;
+            border: 1px solid #e2e8f0;
+        }
+        .btn-secondary:hover { background: #e2e8f0; }
+        .btn-print {
+            background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+            color: white;
+            box-shadow: 0 3px 10px rgba(14, 165, 233, 0.3);
+            padding: 0.45rem 0.9rem;
+            font-size: 0.75rem;
+            border-radius: 10px;
+        }
+        .btn-print:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(14, 165, 233, 0.45); }
+
+        .input-modern {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            color: #1e293b;
+            padding: 0.65rem 1rem;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            transition: all 0.25s ease;
+            width: 100%;
+        }
+        .input-modern:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        .chart-container { position: relative; height: 480px; width: 100%; }
+        @media (max-width: 768px) { .chart-container { height: 320px; } }
+
+        .loader {
+            border: 3px solid #e2e8f0;
+            border-top-color: #6366f1;
+            border-radius: 50%;
+            width: 44px; height: 44px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .badge { display: inline-flex; align-items: center; gap: 0.35rem; padding: 0.25rem 0.75rem; border-radius: 9999px; font-size: 0.75rem; font-weight: 600; }
+        .badge-income { background: rgba(16,185,129,0.12); color: #059669; }
+        .badge-expense { background: rgba(239,68,68,0.12); color: #dc2626; }
+
+        .fade-in { animation: fadeIn 0.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .table-row:hover { background: rgba(99, 102, 241, 0.04); }
+
+        .toggle-group { display: inline-flex; background: #f1f5f9; border-radius: 12px; padding: 4px; gap: 4px; border: 1px solid #e2e8f0; }
+        .toggle-btn {
+            padding: 0.5rem 1rem;
+            border-radius: 9px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: none;
+            background: transparent;
+        }
+        .toggle-btn.active {
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+        }
+        .toggle-btn:hover:not(.active) { color: #4f46e5; background: #ffffff; }
+
+        .log-entry {
+            font-family: 'Courier New', monospace;
+            font-size: 0.75rem;
+            padding: 0.35rem 0.6rem;
+            border-left: 3px solid #6366f1;
+            background: #f8fafc;
+            margin-bottom: 0.25rem;
+            border-radius: 4px;
+            color: #475569;
+        }
+        .log-error { border-left-color: #ef4444; color: #b91c1c; background: #fef2f2; }
+        .log-success { border-left-color: #10b981; color: #047857; background: #ecfdf5; }
+        .log-warn { border-left-color: #f59e0b; color: #b45309; background: #fffbeb; }
+
+        .pulse-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #10b981;
+            box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(16,185,129,0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(16,185,129,0); }
+            100% { box-shadow: 0 0 0 0 rgba(16,185,129,0); }
+        }
+
+        /* Print helper - visually hides print-only content on screen */
+        .print-only { display: none; }
+
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+
+    <!-- Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="bg-white/95 backdrop-blur-md sticky top-0 z-50 border-b border-slate-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white text-2xl shadow-lg" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold gradient-text">Reporte General</h1>
+                        <p class="text-xs text-slate-500 flex items-center gap-2">
+                            <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+                            <span id="status-text">Iniciando...</span>
+                        </p>
+                    </div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button onclick="testConnection()" class="btn-modern btn-secondary">
+                        <i class="fas fa-vial"></i> <span>Test</span>
+                    </button>
+                    <button onclick="loadAllData()" class="btn-modern btn-primary">
+                        <i class="fas fa-sync-alt"></i> <span>Actualizar</span>
+                    </button>
+                    <button onclick="toggleDebug()" class="btn-modern btn-secondary">
+                        <i class="fas fa-bug"></i> <span>Debug</span>
+                    </button>
+                    <button onclick="printFullReport()" class="btn-modern btn-print">
+                        <i class="fas fa-print"></i> <span>Imprimir todo</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Debug Panel -->
+    <div id="debug-panel" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+        <div class="card-modern p-4">
+            <div class="flex justify-between items-center mb-3">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600 flex items-center gap-2">
+                    <i class="fas fa-terminal text-emerald-500"></i> Consola de Diagnóstico
+                </h3>
+                <div class="flex items-center gap-3">
+                    <span id="auth-uid" class="text-xs text-slate-500 font-mono"></span>
+                    <button onclick="clearLog()" class="text-xs text-slate-400 hover:text-slate-700"><i class="fas fa-trash"></i> Limpiar</button>
+                </div>
+            </div>
+            <div id="log-container" class="max-h-64 overflow-y-auto">
+                <p class="text-xs text-slate-400 italic">Esperando eventos...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- Loading -->
+        <div id="loading-container" class="flex flex-col items-center justify-center py-20">
+            <div class="loader"></div>
+            <p id="loading-message" class="mt-4 text-slate-600 text-sm font-medium">Autenticando con Firebase...</p>
+            <p id="loading-detail" class="mt-2 text-xs text-slate-400">Esto puede tardar unos segundos</p>
+        </div>
+
+        <!-- Error -->
+        <div id="error-container" class="hidden card-modern p-6 border-l-4 border-red-500">
+            <div class="flex items-start gap-3">
+                <i class="fas fa-exclamation-circle text-3xl text-red-500 flex-shrink-0"></i>
+                <div class="flex-1">
+                    <h3 class="text-lg font-bold text-slate-800">Error de conexión</h3>
+                    <p id="error-message" class="text-sm text-slate-600 mt-2 font-mono break-all"></p>
+                    <div class="mt-3 p-3 bg-amber-50 rounded-lg border border-amber-200">
+                        <p class="text-xs text-amber-800 font-bold">💡 Causas más comunes:</p>
+                        <ul class="text-xs text-amber-700 mt-1 list-disc list-inside space-y-1">
+                            <li><b>auth/operation-not-allowed</b> → Activa <b>Anonymous</b> en Firebase Console → Authentication → Sign-in method</li>
+                            <li><b>permission-denied</b> → Revisa las reglas de Firestore</li>
+                            <li><b>unavailable</b> → Problema de red</li>
+                        </ul>
+                    </div>
+                    <div class="flex gap-2 mt-3">
+                        <button onclick="loadAllData()" class="btn-modern btn-primary">
+                            <i class="fas fa-redo"></i> Reintentar
+                        </button>
+                        <button onclick="testConnection()" class="btn-modern btn-secondary">
+                            <i class="fas fa-vial"></i> Test
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content -->
+        <div id="content-container" class="hidden space-y-6">
+
+            <!-- Stats -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 fade-in">
+                <div class="stat-card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); box-shadow: 0 10px 25px rgba(16,185,129,0.25);">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs uppercase tracking-wider opacity-90 font-semibold">Total Ingresos</p>
+                            <p id="stat-total-income" class="text-2xl sm:text-3xl font-extrabold mt-1">$0,00</p>
+                            <p id="stat-count-income" class="text-xs opacity-80 mt-1">0 movimientos</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
+                            <i class="fas fa-arrow-down"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%); box-shadow: 0 10px 25px rgba(239,68,68,0.25);">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs uppercase tracking-wider opacity-90 font-semibold">Total Gastos</p>
+                            <p id="stat-total-expense" class="text-2xl sm:text-3xl font-extrabold mt-1">$0,00</p>
+                            <p id="stat-count-expense" class="text-xs opacity-80 mt-1">0 movimientos</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
+                            <i class="fas fa-arrow-up"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); box-shadow: 0 10px 25px rgba(99,102,241,0.25);">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs uppercase tracking-wider opacity-90 font-semibold">Balance Neto</p>
+                            <p id="stat-balance" class="text-2xl sm:text-3xl font-extrabold mt-1">$0,00</p>
+                            <p id="stat-total-records" class="text-xs opacity-80 mt-1">0 registros</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
+                            <i class="fas fa-balance-scale"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="stat-card" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); box-shadow: 0 10px 25px rgba(245,158,11,0.25);">
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <p class="text-xs uppercase tracking-wider opacity-90 font-semibold">Promedio Diario</p>
+                            <p id="stat-daily-avg" class="text-2xl sm:text-3xl font-extrabold mt-1">$0,00</p>
+                            <p id="stat-range" class="text-xs opacity-80 mt-1">Sin datos</p>
+                        </div>
+                        <div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
+                            <i class="fas fa-calendar-day"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="card-modern p-5 fade-in">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600 mb-4 flex items-center gap-2">
+                    <i class="fas fa-filter text-indigo-500"></i> Filtros
+                </h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-2">Desde</label>
+                        <input type="date" id="filter-from" class="input-modern" onchange="applyFilters()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-2">Hasta</label>
+                        <input type="date" id="filter-to" class="input-modern" onchange="applyFilters()">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-2">Tipo</label>
+                        <select id="filter-type" class="input-modern" onchange="applyFilters()">
+                            <option value="all">Todos</option>
+                            <option value="income">Solo Ingresos</option>
+                            <option value="expense">Solo Gastos</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600 mb-2">Buscar</label>
+                        <input type="text" id="filter-search" class="input-modern" placeholder="Descripción..." oninput="applyFilters()">
+                    </div>
+                </div>
+                <div class="flex flex-wrap gap-2 mt-4">
+                    <button onclick="setQuickRange('all')" class="btn-modern btn-secondary"><i class="fas fa-infinity"></i> Todo</button>
+                    <button onclick="setQuickRange('today')" class="btn-modern btn-secondary"><i class="fas fa-calendar-day"></i> Hoy</button>
+                    <button onclick="setQuickRange('week')" class="btn-modern btn-secondary"><i class="fas fa-calendar-week"></i> 7 días</button>
+                    <button onclick="setQuickRange('month')" class="btn-modern btn-secondary"><i class="fas fa-calendar-alt"></i> Este mes</button>
+                    <button onclick="setQuickRange('year')" class="btn-modern btn-secondary"><i class="fas fa-calendar"></i> Este año</button>
+                    <button onclick="clearFilters()" class="btn-modern btn-secondary"><i class="fas fa-times"></i> Limpiar</button>
+                </div>
+            </div>
+
+            <!-- Chart toggle -->
+            <div class="flex flex-wrap items-center justify-between gap-3 fade-in">
+                <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
+                    <i class="fas fa-chart-area text-indigo-500"></i> Gráfico de Evolución
+                </h3>
+                <div class="toggle-group">
+                    <button id="toggle-cumulative" class="toggle-btn active" onclick="setChartMode('cumulative')"><i class="fas fa-chart-line"></i> Acumulado</button>
+                    <button id="toggle-daily" class="toggle-btn" onclick="setChartMode('daily')"><i class="fas fa-chart-bar"></i> Diario</button>
+                    <button id="toggle-both" class="toggle-btn" onclick="setChartMode('both')"><i class="fas fa-layer-group"></i> Ambos</button>
+                </div>
+            </div>
+
+            <!-- Main chart card -->
+            <div class="card-modern p-4 sm:p-6 fade-in" id="card-main-chart">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fas fa-chart-line text-indigo-500"></i> Evolución General
+                    </h3>
+                    <button onclick="printSection('main')" class="btn-modern btn-print no-print-btn">
+                        <i class="fas fa-print"></i> Imprimir
+                    </button>
+                </div>
+                <div class="chart-container">
+                    <canvas id="main-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Distribution -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 fade-in">
+                <div class="card-modern p-4 sm:p-6" id="card-expense-chart">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-chart-pie text-red-500"></i> Distribución de Gastos
+                        </h3>
+                        <button onclick="printSection('expense')" class="btn-modern btn-print no-print-btn">
+                            <i class="fas fa-print"></i> Imprimir
+                        </button>
+                    </div>
+                    <div class="chart-container" style="height: 340px;">
+                        <canvas id="expense-chart"></canvas>
+                    </div>
+                </div>
+                <div class="card-modern p-4 sm:p-6" id="card-income-chart">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                            <i class="fas fa-chart-pie text-emerald-500"></i> Distribución de Ingresos
+                        </h3>
+                        <button onclick="printSection('income')" class="btn-modern btn-print no-print-btn">
+                            <i class="fas fa-print"></i> Imprimir
+                        </button>
+                    </div>
+                    <div class="chart-container" style="height: 340px;">
+                        <canvas id="income-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monthly -->
+            <div class="card-modern p-4 sm:p-6 fade-in" id="card-monthly-chart">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fas fa-chart-column text-indigo-500"></i> Comparativa Mensual
+                    </h3>
+                    <button onclick="printSection('monthly')" class="btn-modern btn-print no-print-btn">
+                        <i class="fas fa-print"></i> Imprimir
+                    </button>
+                </div>
+                <div class="chart-container" style="height: 380px;">
+                    <canvas id="monthly-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Table -->
+            <div class="card-modern overflow-hidden fade-in" id="card-table">
+                <div class="p-4 sm:p-6 border-b border-slate-100 flex flex-wrap justify-between items-center gap-3">
+                    <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
+                        <i class="fas fa-list-ul text-indigo-500"></i> Detalle de Registros
+                    </h3>
+                    <div class="flex items-center gap-3">
+                        <div class="text-xs text-slate-500">
+                            Mostrando <span id="table-shown" class="font-bold text-slate-800">0</span> de
+                            <span id="table-total" class="font-bold text-slate-800">0</span>
+                        </div>
+                        <button onclick="printSection('table')" class="btn-modern btn-print no-print-btn">
+                            <i class="fas fa-print"></i> Imprimir Tabla
+                        </button>
+                    </div>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="min-w-full">
+                        <thead class="bg-slate-50">
+                            <tr>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-slate-500 uppercase">Fecha</th>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-slate-500 uppercase">Tipo</th>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-slate-500 uppercase">Categoría</th>
+                                <th class="px-4 py-3 text-left text-xs font-bold text-slate-500 uppercase">Descripción</th>
+                                <th class="px-4 py-3 text-right text-xs font-bold text-slate-500 uppercase">Monto</th>
+                            </tr>
+                        </thead>
+                        <tbody id="table-body" class="bg-white divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+                <div id="empty-table" class="hidden text-center py-12 text-slate-400">
+                    <i class="fas fa-inbox text-5xl mb-3 opacity-30"></i>
+                    <p>No hay registros que coincidan con los filtros</p>
+                </div>
+                <div id="table-pagination" class="p-4 border-t border-slate-100 flex flex-wrap justify-between items-center gap-3">
+                    <button onclick="changePage(-1)" id="btn-prev" class="btn-modern btn-secondary">
+                        <i class="fas fa-chevron-left"></i> Anterior
+                    </button>
+                    <span id="page-info" class="text-xs text-slate-500 font-semibold"></span>
+                    <button onclick="changePage(1)" id="btn-next" class="btn-modern btn-secondary">
+                        Siguiente <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="text-center py-4 text-xs text-slate-400">
+                <p><i class="fas fa-database mr-1"></i> Firestore: <span class="font-mono">finanzas-rf</span></p>
+                <p class="mt-1">Última actualización: <span id="last-update">-</span></p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ============ DEBUG ============
+        function log(msg, type = 'info') {
+            const c = document.getElementById('log-container');
+            if (!c) return;
+            const time = new Date().toLocaleTimeString('es-AR');
+            const entry = document.createElement('div');
+            entry.className = 'log-entry' + (type === 'error' ? ' log-error' : type === 'success' ? ' log-success' : type === 'warn' ? ' log-warn' : '');
+            entry.textContent = `[${time}] ${msg}`;
+            c.appendChild(entry);
+            c.scrollTop = c.scrollHeight;
+            console.log(`[${type.toUpperCase()}] ${msg}`);
+        }
+        function clearLog() { document.getElementById('log-container').innerHTML = '<p class="text-xs text-slate-400 italic">Log limpiado</p>'; }
+        function toggleDebug() { document.getElementById('debug-panel').classList.toggle('hidden'); }
+        function setStatus(text, color = 'yellow') {
+            document.getElementById('status-text').textContent = text;
+            const dot = document.getElementById('status-dot');
+            dot.className = 'w-2 h-2 rounded-full';
+            if (color === 'green') dot.classList.add('bg-green-500');
+            else if (color === 'red') dot.classList.add('bg-red-500');
+            else if (color === 'blue') dot.classList.add('bg-blue-500');
+            else dot.classList.add('bg-amber-400');
+        }
+
+        // ============ FIREBASE ============
+        let db = null, auth = null, firebaseReady = false, currentUid = null;
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyCZLiQU5KoAOBMyGd7DrDwKLy1MkIHFJfY",
+            authDomain: "finanzas-rf.firebaseapp.com",
+            projectId: "finanzas-rf",
+            storageBucket: "finanzas-rf.firebasestorage.app",
+            messagingSenderId: "892102001044",
+            appId: "1:892102001044:web:2dcd7d8fc49c705705cf81"
+        };
+
+        function initFirebase() {
+            try {
+                log('Inicializando Firebase...');
+                if (!firebase.apps.length) firebase.initializeApp(firebaseConfig);
+                db = firebase.firestore();
+                auth = firebase.auth();
+                firebaseReady = true;
+                log('✅ Firebase inicializado', 'success');
+                return true;
+            } catch (err) {
+                log(`❌ Error: ${err.message}`, 'error');
+                return false;
+            }
+        }
+
+        async function ensureAuth() {
+            if (currentUid) return currentUid;
+            return new Promise((resolve, reject) => {
+                const unsub = auth.onAuthStateChanged(async (user) => {
+                    unsub();
+                    if (user) {
+                        currentUid = user.uid;
+                        log(`✅ Sesión activa: ${user.uid}`, 'success');
+                        document.getElementById('auth-uid').textContent = `UID: ${user.uid.slice(0, 12)}...`;
+                        resolve(user.uid);
+                    } else {
+                        try {
+                            log('Creando sesión anónima...', 'info');
+                            const cred = await auth.signInAnonymously();
+                            currentUid = cred.user.uid;
+                            log(`✅ Sesión anónima: ${cred.user.uid}`, 'success');
+                            document.getElementById('auth-uid').textContent = `UID: ${cred.user.uid.slice(0, 12)}...`;
+                            resolve(cred.user.uid);
+                        } catch (err) {
+                            log(`❌ Auth: [${err.code}] ${err.message}`, 'error');
+                            reject(err);
+                        }
+                    }
+                });
+            });
+        }
+
+        async function testConnection() {
+            document.getElementById('debug-panel').classList.remove('hidden');
+            log('═══ TEST DE CONEXIÓN ═══', 'info');
+            if (!firebaseReady && !initFirebase()) { log('Firebase no inicializado', 'error'); return; }
+            try {
+                log('Test 1: Auth anónima...', 'info');
+                await ensureAuth();
+                log('Test 2: Consultando "ingresos"...', 'info');
+                const inc = await db.collection('ingresos').limit(3).get();
+                log(`✅ "ingresos": ${inc.size} docs`, 'success');
+                inc.forEach(d => log(`   → ${d.id}: ${JSON.stringify(d.data()).slice(0, 150)}`, 'info'));
+                log('Test 3: Consultando "gastos"...', 'info');
+                const gas = await db.collection('gastos').limit(3).get();
+                log(`✅ "gastos": ${gas.size} docs`, 'success');
+                gas.forEach(d => log(`   → ${d.id}: ${JSON.stringify(d.data()).slice(0, 150)}`, 'info'));
+                log('═══ TEST OK ═══', 'success');
+                alert('✅ Conexión correcta. Revisa la consola de debug.');
+            } catch (err) {
+                log(`❌ ERROR: [${err.code || 'N/A'}] ${err.message}`, 'error');
+                alert(`❌ Error:\n\n[${err.code || 'N/A'}]\n${err.message}`);
+            }
+        }
+
+        // ============ DATA ============
+        let allTransactions = [], filteredData = [];
+        let mainChart = null, expenseChart = null, incomeChart = null, monthlyChart = null;
+        let chartMode = 'cumulative';
+        let currentPage = 1;
+        const PER_PAGE = 15;
+
+        const categoryLabels = {
+            salary: 'Salario', bonus: 'Bonificación', freelance: 'Freelance',
+            investment: 'Inversiones', other: 'Otros',
+            rent: 'Cuota Alquiler', legal_food: 'Cuota Alimentos Judiciales',
+            food: 'Alimentos', transport: 'Transporte', utilities: 'Servicios',
+            entertainment: 'Entretenimiento', health: 'Salud',
+            education: 'Educación', shopping: 'Compras'
+        };
+        const CATEGORY_COLORS = ['#6366f1','#10b981','#f59e0b','#ef4444','#3b82f6','#ec4899','#a855f7','#14b8a6','#f97316','#84cc16','#06b6d4','#eab308','#8b5cf6','#f43f5e','#22c55e'];
+
+        function formatCurrency(a) {
+            return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 2 }).format(parseFloat(a) || 0);
+        }
+        function formatDate(ds) {
+            if (!ds || typeof ds !== 'string') return '-';
+            const p = ds.split('T')[0].split('-');
+            if (p.length !== 3) return ds;
+            return `${p[2]}/${p[1]}/${p[0]}`;
+        }
+        function toDateString(d) { return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; }
+        function extractDate(raw) {
+            if (!raw) return '';
+            try {
+                if (typeof raw === 'object' && typeof raw.toDate === 'function') return toDateString(raw.toDate());
+                if (raw instanceof Date) return toDateString(raw);
+                if (typeof raw === 'number') return toDateString(new Date(raw));
+                if (typeof raw === 'string') {
+                    if (raw.includes('T')) return raw.slice(0, 10);
+                    if (/^\d{4}-\d{2}-\d{2}/.test(raw)) return raw.slice(0, 10);
+                }
+            } catch (e) {}
+            return '';
+        }
+        function pickField(obj, ...keys) { for (const k of keys) if (obj[k] !== undefined && obj[k] !== null && obj[k] !== '') return obj[k]; return undefined; }
+        function getCategoryLabel(c) { return categoryLabels[c] || c || 'Sin categoría'; }
+        function showToast(msg, type = 'info') {
+            const colors = { info: 'linear-gradient(135deg,#6366f1,#8b5cf6)', success: 'linear-gradient(135deg,#10b981,#059669)', error: 'linear-gradient(135deg,#ef4444,#dc2626)', warning: 'linear-gradient(135deg,#f59e0b,#d97706)' };
+            const icons = { info: 'fa-info-circle', success: 'fa-check-circle', error: 'fa-times-circle', warning: 'fa-exclamation-triangle' };
+            const t = document.createElement('div');
+            t.style.cssText = `position:fixed;top:20px;right:20px;z-index:9999;padding:1rem 1.5rem;border-radius:12px;color:white;font-weight:600;font-size:0.9rem;box-shadow:0 10px 30px rgba(0,0,0,0.15);background:${colors[type]};display:flex;align-items:center;gap:0.75rem;transform:translateX(400px);transition:transform 0.3s ease;max-width:90vw;`;
+            t.innerHTML = `<i class="fas ${icons[type]}"></i><span>${msg}</span>`;
+            document.body.appendChild(t);
+            requestAnimationFrame(() => t.style.transform = 'translateX(0)');
+            setTimeout(() => { t.style.transform = 'translateX(400px)'; setTimeout(() => t.remove(), 300); }, 3500);
+        }
+
+        async function loadAllData() {
+            const loading = document.getElementById('loading-container');
+            const errorBox = document.getElementById('error-container');
+            const content = document.getElementById('content-container');
+            const loadMsg = document.getElementById('loading-message');
+            loading.classList.remove('hidden');
+            errorBox.classList.add('hidden');
+            content.classList.add('hidden');
+
+            if (!firebaseReady && !initFirebase()) {
+                loading.classList.add('hidden');
+                errorBox.classList.remove('hidden');
+                document.getElementById('error-message').textContent = 'No se pudo inicializar Firebase.';
+                setStatus('Error', 'red');
+                return;
+            }
+
+            try {
+                loadMsg.textContent = 'Autenticando con Firebase...';
+                setStatus('Autenticando...', 'yellow');
+                await ensureAuth();
+
+                loadMsg.textContent = 'Leyendo datos de Firestore...';
+                setStatus('Conectando...', 'yellow');
+
+                const incomeRecords = [], expenseRecords = [];
+                const errors = [];
+
+                try {
+                    log('Consultando "ingresos"...', 'info');
+                    const snap = await db.collection('ingresos').get();
+                    log(`✅ "ingresos": ${snap.size} documentos`, 'success');
+                    snap.forEach(doc => {
+                        const d = doc.data();
+                        const date = extractDate(pickField(d, 'date', 'fecha', 'Date', 'createdAt', 'timestamp'));
+                        const amount = parseFloat(pickField(d, 'amount', 'monto', 'Amount', 'value')) || 0;
+                        const category = pickField(d, 'category', 'categoria', 'Category', 'type') || 'other';
+                        const description = pickField(d, 'description', 'descripcion', 'Description', 'desc', 'detalle') || 'Sin descripción';
+                        incomeRecords.push({ id: doc.id, type: 'income', date, category, amount, description });
+                    });
+                } catch (err) {
+                    log(`❌ "ingresos": [${err.code || 'N/A'}] ${err.message}`, 'error');
+                    errors.push(`ingresos: ${err.code || 'error'}`);
+                }
+
+                try {
+                    log('Consultando "gastos"...', 'info');
+                    const snap = await db.collection('gastos').get();
+                    log(`✅ "gastos": ${snap.size} documentos`, 'success');
+                    snap.forEach(doc => {
+                        const d = doc.data();
+                        const date = extractDate(pickField(d, 'date', 'fecha', 'Date', 'createdAt', 'timestamp'));
+                        const amount = parseFloat(pickField(d, 'amount', 'monto', 'Amount', 'value')) || 0;
+                        const category = pickField(d, 'category', 'categoria', 'Category', 'type') || 'other';
+                        const description = pickField(d, 'description', 'descripcion', 'Description', 'desc', 'detalle') || 'Sin descripción';
+                        expenseRecords.push({ id: doc.id, type: 'expense', date, category, amount, description });
+                    });
+                } catch (err) {
+                    log(`❌ "gastos": [${err.code || 'N/A'}] ${err.message}`, 'error');
+                    errors.push(`gastos: ${err.code || 'error'}`);
+                }
+
+                if (errors.length === 2) throw new Error(errors.join(' | '));
+
+                allTransactions = [...incomeRecords, ...expenseRecords].filter(r => r.date);
+                allTransactions.sort((a, b) => b.date.localeCompare(a.date));
+
+                log(`Total: ${allTransactions.length} registros`, 'success');
+                setStatus(`Conectado — ${allTransactions.length} registros`, 'green');
+
+                loading.classList.add('hidden');
+                content.classList.remove('hidden');
+                document.getElementById('last-update').textContent = new Date().toLocaleString('es-AR');
+
+                setDefaultDateRange();
+                applyFilters();
+
+                if (allTransactions.length === 0) showToast('No hay registros accesibles', 'warning');
+                else showToast(`${allTransactions.length} registros cargados`, 'success');
+            } catch (err) {
+                log(`❌ Error: [${err.code || 'N/A'}] ${err.message}`, 'error');
+                loading.classList.add('hidden');
+                errorBox.classList.remove('hidden');
+                document.getElementById('error-message').textContent = `[${err.code || 'error'}] ${err.message}`;
+                setStatus('Error', 'red');
+                showToast('Error al cargar datos', 'error');
+            }
+        }
+
+        function setDefaultDateRange() {
+            if (allTransactions.length === 0) return;
+            const dates = allTransactions.map(t => t.date).sort();
+            document.getElementById('filter-from').value = dates[0];
+            document.getElementById('filter-to').value = dates[dates.length - 1];
+        }
+        function setQuickRange(r) {
+            const today = new Date();
+            const f = document.getElementById('filter-from'), t = document.getElementById('filter-to');
+            if (r === 'all') setDefaultDateRange();
+            else if (r === 'today') { const d = toDateString(today); f.value = d; t.value = d; }
+            else if (r === 'week') { const w = new Date(today); w.setDate(w.getDate() - 6); f.value = toDateString(w); t.value = toDateString(today); }
+            else if (r === 'month') { const s = new Date(today.getFullYear(), today.getMonth(), 1); f.value = toDateString(s); t.value = toDateString(today); }
+            else if (r === 'year') { const s = new Date(today.getFullYear(), 0, 1); f.value = toDateString(s); t.value = toDateString(today); }
+            applyFilters();
+        }
+        function clearFilters() {
+            document.getElementById('filter-type').value = 'all';
+            document.getElementById('filter-search').value = '';
+            setDefaultDateRange();
+            applyFilters();
+            showToast('Filtros restablecidos', 'info');
+        }
+        function applyFilters() {
+            const from = document.getElementById('filter-from').value;
+            const to = document.getElementById('filter-to').value;
+            const type = document.getElementById('filter-type').value;
+            const search = document.getElementById('filter-search').value.trim().toLowerCase();
+            filteredData = allTransactions.filter(t => {
+                if (from && t.date < from) return false;
+                if (to && t.date > to) return false;
+                if (type !== 'all' && t.type !== type) return false;
+                if (search) {
+                    const a = (t.description || '').toLowerCase().includes(search);
+                    const b = getCategoryLabel(t.category).toLowerCase().includes(search);
+                    if (!a && !b) return false;
+                }
+                return true;
+            });
+            filteredData.sort((a, b) => b.date.localeCompare(a.date));
+            currentPage = 1;
+            renderAll();
+        }
+
+        function renderAll() { renderStats(); renderMainChart(); renderDistCharts(); renderMonthlyChart(); renderTable(); }
+
+        function renderStats() {
+            const ti = filteredData.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+            const te = filteredData.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+            const bal = ti - te;
+            const ci = filteredData.filter(t => t.type === 'income').length;
+            const ce = filteredData.filter(t => t.type === 'expense').length;
+            document.getElementById('stat-total-income').textContent = formatCurrency(ti);
+            document.getElementById('stat-total-expense').textContent = formatCurrency(te);
+            document.getElementById('stat-balance').textContent = formatCurrency(bal);
+            document.getElementById('stat-count-income').textContent = `${ci} movimiento${ci !== 1 ? 's' : ''}`;
+            document.getElementById('stat-count-expense').textContent = `${ce} movimiento${ce !== 1 ? 's' : ''}`;
+            document.getElementById('stat-total-records').textContent = `${filteredData.length} registros`;
+            if (filteredData.length > 0) {
+                const dates = [...new Set(filteredData.map(t => t.date))].sort();
+                const d1 = new Date(dates[0]), d2 = new Date(dates[dates.length - 1]);
+                const days = Math.max(1, Math.round((d2 - d1) / 86400000) + 1);
+                document.getElementById('stat-daily-avg').textContent = formatCurrency(bal / days);
+                document.getElementById('stat-range').textContent = `${formatDate(dates[0])} → ${formatDate(dates[dates.length - 1])}`;
+            } else {
+                document.getElementById('stat-daily-avg').textContent = formatCurrency(0);
+                document.getElementById('stat-range').textContent = 'Sin datos';
+            }
+        }
+
+        function setChartMode(m) {
+            chartMode = m;
+            document.querySelectorAll('.toggle-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('toggle-' + m).classList.add('active');
+            renderMainChart();
+        }
+
+        function renderMainChart() {
+            const ctx = document.getElementById('main-chart').getContext('2d');
+            const bd = {};
+            filteredData.forEach(t => {
+                if (!bd[t.date]) bd[t.date] = { income: 0, expense: 0 };
+                if (t.type === 'income') bd[t.date].income += t.amount;
+                else bd[t.date].expense += t.amount;
+            });
+            const dates = Object.keys(bd).sort();
+            const inc = dates.map(d => bd[d].income);
+            const exp = dates.map(d => bd[d].expense);
+            let ci = 0, ce = 0;
+            const cuI = [], cuE = [], cuB = [];
+            dates.forEach(d => { ci += bd[d].income; ce += bd[d].expense; cuI.push(ci); cuE.push(ce); cuB.push(ci - ce); });
+
+            const ds = [];
+            if (chartMode === 'cumulative' || chartMode === 'both') {
+                ds.push({ label: 'Ingresos Acumulados', data: cuI, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.08)', borderWidth: 3, fill: true, tension: 0.35, pointRadius: chartMode === 'both' ? 0 : 3, pointHoverRadius: 6, pointBackgroundColor: '#10b981', pointBorderColor: '#fff', pointBorderWidth: 2 });
+                ds.push({ label: 'Gastos Acumulados', data: cuE, borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,0.08)', borderWidth: 3, fill: true, tension: 0.35, pointRadius: chartMode === 'both' ? 0 : 3, pointHoverRadius: 6, pointBackgroundColor: '#ef4444', pointBorderColor: '#fff', pointBorderWidth: 2 });
+                ds.push({ label: 'Balance Acumulado', data: cuB, borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.1)', borderWidth: 4, fill: false, tension: 0.35, pointRadius: chartMode === 'both' ? 0 : 3, pointHoverRadius: 7, pointBackgroundColor: '#6366f1', pointBorderColor: '#fff', pointBorderWidth: 2 });
+            }
+            if (chartMode === 'daily' || chartMode === 'both') {
+                ds.push({ label: 'Ingresos Diarios', data: inc, borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,0.15)', borderWidth: chartMode === 'both' ? 2 : 3, fill: chartMode === 'daily', tension: 0.3, pointRadius: 4, pointHoverRadius: 6, pointBackgroundColor: '#22c55e', pointBorderColor: '#fff', pointBorderWidth: 2 });
+                ds.push({ label: 'Gastos Diarios', data: exp, borderColor: '#f43f5e', backgroundColor: 'rgba(244,63,94,0.15)', borderWidth: chartMode === 'both' ? 2 : 3, fill: chartMode === 'daily', tension: 0.3, pointRadius: 4, pointHoverRadius: 6, pointBackgroundColor: '#f43f5e', pointBorderColor: '#fff', pointBorderWidth: 2 });
+            }
+            if (mainChart) mainChart.destroy();
+            mainChart = new Chart(ctx, {
+                type: 'line',
+                data: { labels: dates.map(formatDate), datasets: ds },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    animation: { duration: 400 },
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#334155', font: { size: 12, weight: '600', family: 'Inter' }, usePointStyle: true, padding: 16 } },
+                        tooltip: { backgroundColor: 'rgba(15,23,42,0.95)', titleColor: '#fff', bodyColor: '#e2e8f0', padding: 12, cornerRadius: 10, callbacks: { label: c => ' ' + c.dataset.label + ': ' + formatCurrency(c.parsed.y) } }
+                    },
+                    scales: {
+                        x: { grid: { color: 'rgba(99,102,241,0.06)' }, ticks: { color: '#64748b', font: { size: 11, weight: '500' }, maxRotation: 45, autoSkip: true, maxTicksLimit: 15 } },
+                        y: { grid: { color: 'rgba(99,102,241,0.08)' }, ticks: { color: '#64748b', font: { size: 11, weight: '500' }, callback: v => Math.abs(v) >= 1000000 ? '$' + (v/1000000).toFixed(1) + 'M' : Math.abs(v) >= 1000 ? '$' + (v/1000).toFixed(0) + 'k' : '$' + v } }
+                    }
+                }
+            });
+        }
+
+        function renderDistCharts() {
+            const ed = {};
+            filteredData.filter(t => t.type === 'expense').forEach(t => ed[t.category] = (ed[t.category] || 0) + t.amount);
+            doughnut('expense-chart', ed, c => expenseChart = c, expenseChart);
+            const id = {};
+            filteredData.filter(t => t.type === 'income').forEach(t => id[t.category] = (id[t.category] || 0) + t.amount);
+            doughnut('income-chart', id, c => incomeChart = c, incomeChart);
+        }
+
+        function doughnut(canvasId, obj, setter, existing) {
+            const ctx = document.getElementById(canvasId).getContext('2d');
+            const labels = Object.keys(obj).map(getCategoryLabel);
+            const values = Object.values(obj);
+            const colors = labels.map((_, i) => CATEGORY_COLORS[i % CATEGORY_COLORS.length]);
+            if (existing) existing.destroy();
+            if (labels.length === 0) {
+                setter(new Chart(ctx, { type: 'doughnut', data: { labels: ['Sin datos'], datasets: [{ data: [1], backgroundColor: ['#e2e8f0'], borderWidth: 0 }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false }, tooltip: { enabled: false } }, cutout: '70%' } }));
+                return;
+            }
+            setter(new Chart(ctx, {
+                type: 'doughnut',
+                data: { labels, datasets: [{ data: values, backgroundColor: colors, borderColor: '#fff', borderWidth: 3, hoverOffset: 10 }] },
+                options: {
+                    responsive: true, maintainAspectRatio: false, cutout: '62%',
+                    animation: { duration: 400 },
+                    plugins: {
+                        legend: { position: 'right', labels: { color: '#334155', font: { size: 11, weight: '600', family: 'Inter' }, usePointStyle: true, padding: 10, generateLabels: function(chart) { const d = chart.data; if (d.labels.length && d.datasets.length) { const t = d.datasets[0].data.reduce((a,b) => a+b, 0); return d.labels.map((l, i) => { const v = d.datasets[0].data[i]; const p = t > 0 ? ((v/t)*100).toFixed(1) : 0; return { text: `${l} (${p}%)`, fillStyle: d.datasets[0].backgroundColor[i], strokeStyle: d.datasets[0].backgroundColor[i], lineWidth: 0, pointStyle: 'circle', hidden: false, index: i }; }); } return []; } } },
+                        tooltip: { backgroundColor: 'rgba(15,23,42,0.95)', titleColor: '#fff', bodyColor: '#e2e8f0', padding: 12, cornerRadius: 10, callbacks: { label: c => { const t = c.dataset.data.reduce((a,b) => a+b, 0); const p = t > 0 ? ((c.parsed/t)*100).toFixed(1) : 0; return ' ' + formatCurrency(c.parsed) + ' (' + p + '%)'; } } }
+                    }
+                }
+            }));
+        }
+
+        function renderMonthlyChart() {
+            const ctx = document.getElementById('monthly-chart').getContext('2d');
+            const bm = {};
+            filteredData.forEach(t => {
+                const m = t.date.slice(0, 7);
+                if (!bm[m]) bm[m] = { income: 0, expense: 0 };
+                if (t.type === 'income') bm[m].income += t.amount;
+                else bm[m].expense += t.amount;
+            });
+            const months = Object.keys(bm).sort();
+            const labels = months.map(m => { const [y, mo] = m.split('-'); return new Date(y, mo-1, 1).toLocaleDateString('es-AR', { month: 'short', year: 'numeric' }); });
+            if (monthlyChart) monthlyChart.destroy();
+            if (months.length === 0) {
+                monthlyChart = new Chart(ctx, { type: 'bar', data: { labels: ['Sin datos'], datasets: [{ data: [0], backgroundColor: '#e2e8f0' }] }, options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } } });
+                return;
+            }
+            monthlyChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels,
+                    datasets: [
+                        { label: 'Ingresos', data: months.map(m => bm[m].income), backgroundColor: 'rgba(16,185,129,0.85)', borderRadius: 8, borderSkipped: false },
+                        { label: 'Gastos', data: months.map(m => bm[m].expense), backgroundColor: 'rgba(239,68,68,0.85)', borderRadius: 8, borderSkipped: false },
+                        { label: 'Balance', data: months.map(m => bm[m].income - bm[m].expense), type: 'line', borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.15)', borderWidth: 3, tension: 0.3, pointRadius: 5, pointHoverRadius: 7, pointBackgroundColor: '#6366f1', pointBorderColor: '#fff', pointBorderWidth: 2, fill: false }
+                    ]
+                },
+                options: {
+                    responsive: true, maintainAspectRatio: false,
+                    animation: { duration: 400 },
+                    interaction: { mode: 'index', intersect: false },
+                    plugins: {
+                        legend: { position: 'top', labels: { color: '#334155', font: { size: 12, weight: '600', family: 'Inter' }, usePointStyle: true, padding: 16 } },
+                        tooltip: { backgroundColor: 'rgba(15,23,42,0.95)', titleColor: '#fff', bodyColor: '#e2e8f0', padding: 12, cornerRadius: 10, callbacks: { label: c => ' ' + c.dataset.label + ': ' + formatCurrency(c.parsed.y) } }
+                    },
+                    scales: {
+                        x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 11, weight: '500' } } },
+                        y: { grid: { color: 'rgba(99,102,241,0.08)' }, ticks: { color: '#64748b', font: { size: 11, weight: '500' }, callback: v => Math.abs(v) >= 1000000 ? '$' + (v/1000000).toFixed(1) + 'M' : Math.abs(v) >= 1000 ? '$' + (v/1000).toFixed(0) + 'k' : '$' + v } }
+                    }
+                }
+            });
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('table-body');
+            const empty = document.getElementById('empty-table');
+            const pag = document.getElementById('table-pagination');
+            tbody.innerHTML = '';
+            if (filteredData.length === 0) {
+                empty.classList.remove('hidden');
+                pag.classList.add('hidden');
+                document.getElementById('table-shown').textContent = '0';
+                document.getElementById('table-total').textContent = '0';
+                return;
+            }
+            empty.classList.add('hidden');
+            pag.classList.remove('hidden');
+            const tp = Math.ceil(filteredData.length / PER_PAGE);
+            if (currentPage > tp) currentPage = tp;
+            if (currentPage < 1) currentPage = 1;
+            const start = (currentPage - 1) * PER_PAGE;
+            const end = Math.min(start + PER_PAGE, filteredData.length);
+            filteredData.slice(start, end).forEach(t => {
+                const row = document.createElement('tr');
+                row.className = 'table-row transition-colors';
+                const isInc = t.type === 'income';
+                row.innerHTML = `
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-600 font-medium">${formatDate(t.date)}</td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span class="badge ${isInc ? 'badge-income' : 'badge-expense'}"><i class="fas fa-${isInc ? 'arrow-down' : 'arrow-up'}"></i> ${isInc ? 'Ingreso' : 'Gasto'}</span></td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-700">${getCategoryLabel(t.category)}</td>
+                    <td class="px-4 py-3 text-sm text-slate-700 max-w-xs truncate" title="${t.description}">${t.description}</td>
+                    <td class="px-4 py-3 whitespace-nowrap text-sm font-bold text-right ${isInc ? 'text-emerald-600' : 'text-red-600'}">${isInc ? '+' : '-'} ${formatCurrency(t.amount)}</td>
+                `;
+                tbody.appendChild(row);
+            });
+            document.getElementById('table-shown').textContent = Math.min(end, filteredData.length) - start;
+            document.getElementById('table-total').textContent = filteredData.length;
+            document.getElementById('page-info').textContent = `Página ${currentPage} de ${tp}`;
+            document.getElementById('btn-prev').disabled = currentPage === 1;
+            document.getElementById('btn-next').disabled = currentPage === tp;
+            document.getElementById('btn-prev').style.opacity = currentPage === 1 ? '0.5' : '1';
+            document.getElementById('btn-next').style.opacity = currentPage === tp ? '0.5' : '1';
+        }
+
+        function changePage(d) {
+            const tp = Math.ceil(filteredData.length / PER_PAGE);
+            currentPage += d;
+            if (currentPage < 1) currentPage = 1;
+            if (currentPage > tp) currentPage = tp;
+            renderTable();
+        }
+
+        // ==================== PRINT SECTION ====================
+        function printSection(section) {
+            const today = new Date().toLocaleString('es-AR');
+            const period = getPeriodLabel();
+            const pw = window.open('', '_blank');
+
+            let title = '';
+            let body = '';
+
+            if (section === 'main') {
+                title = 'Evolución General';
+                const img = mainChart ? mainChart.toBase64Image() : '';
+                const modeLabel = { cumulative: 'Acumulado', daily: 'Diario', both: 'Ambos' }[chartMode];
+                body = `
+                    <div class="subtitle">Modo: <b>${modeLabel}</b></div>
+                    <div class="chart-box"><img src="${img}" alt="Evolución"></div>
+                `;
+            } else if (section === 'expense') {
+                title = 'Distribución de Gastos';
+                const img = expenseChart ? expenseChart.toBase64Image() : '';
+                const total = filteredData.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+                body = `
+                    <div class="subtitle">Total Gastos: <b>${formatCurrency(total)}</b></div>
+                    <div class="chart-box"><img src="${img}" alt="Gastos"></div>
+                    ${categoryTableHTML('expense')}
+                `;
+            } else if (section === 'income') {
+                title = 'Distribución de Ingresos';
+                const img = incomeChart ? incomeChart.toBase64Image() : '';
+                const total = filteredData.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+                body = `
+                    <div class="subtitle">Total Ingresos: <b>${formatCurrency(total)}</b></div>
+                    <div class="chart-box"><img src="${img}" alt="Ingresos"></div>
+                    ${categoryTableHTML('income')}
+                `;
+            } else if (section === 'monthly') {
+                title = 'Comparativa Mensual';
+                const img = monthlyChart ? monthlyChart.toBase64Image() : '';
+                body = `<div class="chart-box"><img src="${img}" alt="Mensual"></div>`;
+            } else if (section === 'table') {
+                title = 'Detalle de Registros';
+                body = tableHTML();
+            }
+
+            pw.document.write(printTemplate(title, body, today, period));
+            pw.document.close();
+            setTimeout(() => pw.print(), 400);
+        }
+
+        function categoryTableHTML(type) {
+            const obj = {};
+            filteredData.filter(t => t.type === type).forEach(t => obj[t.category] = (obj[t.category] || 0) + t.amount);
+            const total = Object.values(obj).reduce((a, b) => a + b, 0);
+            const rows = Object.entries(obj).sort(([,a],[,b]) => b - a).map(([k, v]) => {
+                const pct = total > 0 ? ((v/total)*100).toFixed(1) : 0;
+                return `<tr><td>${getCategoryLabel(k)}</td><td style="text-align:right;">${formatCurrency(v)}</td><td style="text-align:right;">${pct}%</td></tr>`;
+            }).join('');
+            return `<table><thead><tr><th>Categoría</th><th style="text-align:right;">Monto</th><th style="text-align:right;">%</th></tr></thead><tbody>${rows || '<tr><td colspan="3" style="text-align:center;">Sin datos</td></tr>'}</tbody></table>`;
+        }
+
+        function tableHTML() {
+            const rows = filteredData.map(t => {
+                const isInc = t.type === 'income';
+                return `<tr>
+                    <td>${formatDate(t.date)}</td>
+                    <td>${isInc ? 'Ingreso' : 'Gasto'}</td>
+                    <td>${getCategoryLabel(t.category)}</td>
+                    <td>${t.description}</td>
+                    <td style="text-align:right;color:${isInc ? '#059669' : '#dc2626'};font-weight:bold;">${isInc ? '+' : '-'} ${formatCurrency(t.amount)}</td>
+                </tr>`;
+            }).join('');
+            const ti = filteredData.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+            const te = filteredData.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+            const bal = ti - te;
+            return `
+                <div class="summary">
+                    <div class="summary-item"><span>Registros:</span><b>${filteredData.length}</b></div>
+                    <div class="summary-item"><span>Ingresos:</span><b style="color:#059669;">${formatCurrency(ti)}</b></div>
+                    <div class="summary-item"><span>Gastos:</span><b style="color:#dc2626;">${formatCurrency(te)}</b></div>
+                    <div class="summary-item"><span>Balance:</span><b style="color:#4f46e5;">${formatCurrency(bal)}</b></div>
+                </div>
+                <table>
+                    <thead><tr><th>Fecha</th><th>Tipo</th><th>Categoría</th><th>Descripción</th><th style="text-align:right;">Monto</th></tr></thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            `;
+        }
+
+        function getPeriodLabel() {
+            const f = document.getElementById('filter-from').value;
+            const t = document.getElementById('filter-to').value;
+            const typ = document.getElementById('filter-type').value;
+            const s = document.getElementById('filter-search').value.trim();
+            const parts = [];
+            if (f || t) parts.push(`Período: ${f ? formatDate(f) : '...'} → ${t ? formatDate(t) : '...'}`);
+            if (typ !== 'all') parts.push(`Tipo: ${typ === 'income' ? 'Ingresos' : 'Gastos'}`);
+            if (s) parts.push(`Búsqueda: "${s}"`);
+            return parts.join(' | ') || 'Sin filtros';
+        }
+
+        function printTemplate(title, body, date, period) {
+            return `<!DOCTYPE html>
+                <html lang="es">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>${title} - Finanzas Pro</title>
+                    <style>
+                        * { box-sizing: border-box; }
+                        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 25px; color: #1e293b; }
+                        .header { border-bottom: 3px solid #6366f1; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
+                        .brand { display: flex; align-items: center; gap: 12px; }
+                        .brand-icon { width: 42px; height: 42px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; }
+                        h1 { color: #4f46e5; margin: 0; font-size: 22px; }
+                        h2 { color: #1e293b; margin: 0; font-size: 17px; font-weight: 600; }
+                        .meta { color: #64748b; font-size: 11px; text-align: right; }
+                        .meta div { margin-bottom: 2px; }
+                        .subtitle { color: #475569; font-size: 13px; margin-bottom: 15px; padding: 8px 12px; background: #f1f5f9; border-radius: 8px; border-left: 3px solid #6366f1; }
+                        .chart-box { margin: 20px 0; page-break-inside: avoid; text-align: center; }
+                        .chart-box img { max-width: 100%; height: auto; max-height: 600px; }
+                        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 12px; }
+                        th { background: #f1f5f9; text-align: left; padding: 9px 10px; border: 1px solid #e2e8f0; color: #334155; font-weight: 700; }
+                        td { padding: 8px 10px; border: 1px solid #e2e8f0; }
+                        tr:nth-child(even) td { background: #fafbfc; }
+                        .summary { display: flex; gap: 15px; flex-wrap: wrap; padding: 15px; background: #f8fafc; border-radius: 10px; margin-bottom: 15px; border: 1px solid #e2e8f0; }
+                        .summary-item { flex: 1; min-width: 140px; display: flex; flex-direction: column; gap: 4px; }
+                        .summary-item span { font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 600; letter-spacing: 0.5px; }
+                        .summary-item b { font-size: 16px; color: #1e293b; }
+                        .footer { margin-top: 40px; text-align: center; font-size: 11px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 15px; }
+                        @media print {
+                            body { margin: 12mm; }
+                            .chart-box { page-break-inside: avoid; }
+                            table { page-break-inside: auto; }
+                            tr { page-break-inside: avoid; page-break-after: auto; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <div class="header">
+                        <div class="brand">
+                            <div class="brand-icon">₣</div>
+                            <div>
+                                <h1>Finanzas Pro</h1>
+                                <h2>${title}</h2>
+                            </div>
+                        </div>
+                        <div class="meta">
+                            <div><b>Impreso:</b> ${date}</div>
+                            <div><b>Proyecto:</b> finanzas-rf</div>
+                        </div>
+                    </div>
+                    <div class="subtitle">${period}</div>
+                    ${body}
+                    <div class="footer">
+                        <p>Finanzas Pro — Sistema de Gestión Contable del Hogar</p>
+                        <p>Documento generado automáticamente desde Firestore</p>
+                    </div>
+                </body>
+                </html>`;
+        }
+
+        function printFullReport() {
+            const today = new Date().toLocaleString('es-AR');
+            const period = getPeriodLabel();
+            const ti = filteredData.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+            const te = filteredData.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+            const bal = ti - te;
+
+            const mainImg = mainChart ? mainChart.toBase64Image() : '';
+            const expImg = expenseChart ? expenseChart.toBase64Image() : '';
+            const incImg = incomeChart ? incomeChart.toBase64Image() : '';
+            const monImg = monthlyChart ? monthlyChart.toBase64Image() : '';
+
+            const body = `
+                <div class="stats-row">
+                    <div class="stat-pill s-income">
+                        <div class="stat-label">Total Ingresos</div>
+                        <div class="stat-value">${formatCurrency(ti)}</div>
+                    </div>
+                    <div class="stat-pill s-expense">
+                        <div class="stat-label">Total Gastos</div>
+                        <div class="stat-value">${formatCurrency(te)}</div>
+                    </div>
+                    <div class="stat-pill s-balance">
+                        <div class="stat-label">Balance Neto</div>
+                        <div class="stat-value">${formatCurrency(bal)}</div>
+                    </div>
+                </div>
+
+                <h2 class="section-title">1. Evolución General</h2>
+                <div class="chart-box"><img src="${mainImg}"></div>
+
+                <h2 class="section-title">2. Distribución de Gastos</h2>
+                <div class="chart-box"><img src="${expImg}"></div>
+                ${categoryTableHTML('expense')}
+
+                <h2 class="section-title">3. Distribución de Ingresos</h2>
+                <div class="chart-box"><img src="${incImg}"></div>
+                ${categoryTableHTML('income')}
+
+                <h2 class="section-title">4. Comparativa Mensual</h2>
+                <div class="chart-box"><img src="${monImg}"></div>
+
+                <h2 class="section-title">5. Detalle de Registros</h2>
+                ${tableHTML()}
+            `;
+
+            const pw = window.open('', '_blank');
+            pw.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Reporte Completo - Finanzas Pro</title><style>
+                * { box-sizing: border-box; }
+                body { font-family: 'Segoe UI', Arial, sans-serif; margin: 25px; color: #1e293b; }
+                .header { border-bottom: 3px solid #6366f1; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
+                .brand { display: flex; align-items: center; gap: 12px; }
+                .brand-icon { width: 42px; height: 42px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; }
+                h1 { color: #4f46e5; margin: 0; font-size: 22px; }
+                h2 { color: #1e293b; margin: 0; font-size: 17px; font-weight: 600; }
+                .meta { color: #64748b; font-size: 11px; text-align: right; }
+                .meta div { margin-bottom: 2px; }
+                .subtitle { color: #475569; font-size: 13px; margin-bottom: 15px; padding: 8px 12px; background: #f1f5f9; border-radius: 8px; border-left: 3px solid #6366f1; }
+                .stats-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
+                .stat-pill { flex: 1; min-width: 180px; padding: 15px; border-radius: 12px; color: white; }
+                .stat-label { font-size: 11px; text-transform: uppercase; opacity: 0.9; font-weight: 700; letter-spacing: 0.5px; }
+                .stat-value { font-size: 22px; font-weight: 800; margin-top: 5px; }
+                .s-income { background: linear-gradient(135deg, #10b981, #059669); }
+                .s-expense { background: linear-gradient(135deg, #ef4444, #dc2626); }
+                .s-balance { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
+                .section-title { color: #4f46e5; margin-top: 30px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; font-size: 16px; }
+                .chart-box { margin: 20px 0; page-break-inside: avoid; text-align: center; }
+                .chart-box img { max-width: 100%; height: auto; max-height: 550px; }
+                table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 12px; }
+                th { background: #f1f5f9; text-align: left; padding: 9px 10px; border: 1px solid #e2e8f0; color: #334155; font-weight: 700; }
+                td { padding: 8px 10px; border: 1px solid #e2e8f0; }
+                tr:nth-child(even) td { background: #fafbfc; }
+                .summary { display: flex; gap: 15px; flex-wrap: wrap; padding: 15px; background: #f8fafc; border-radius: 10px; margin-bottom: 15px; border: 1px solid #e2e8f0; }
+                .summary-item { flex: 1; min-width: 140px; display: flex; flex-direction: column; gap: 4px; }
+                .summary-item span { font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 600; }
+                .summary-item b { font-size: 16px; color: #1e293b; }
+                .footer { margin-top: 40px; text-align: center; font-size: 11px; color: #94a3b8; border-top: 1px solid #e2e8f0; padding-top: 15px; }
+                @media print { body { margin: 12mm; } .chart-box, tr { page-break-inside: avoid; } }
+            </style></head><body>
+                <div class="header">
+                    <div class="brand">
+                        <div class="brand-icon">₣</div>
+                        <div>
+                            <h1>Finanzas Pro</h1>
+                            <h2>Reporte Completo</h2>
+                        </div>
+                    </div>
+                    <div class="meta">
+                        <div><b>Impreso:</b> ${today}</div>
+                        <div><b>Proyecto:</b> finanzas-rf</div>
+                        <div><b>Registros:</b> ${filteredData.length}</div>
+                    </div>
+                </div>
+                <div class="subtitle">${period}</div>
+                ${body}
+                <div class="footer">
+                    <p>Finanzas Pro — Sistema de Gestión Contable del Hogar</p>
+                    <p>Documento generado automáticamente desde Firestore</p>
+                </div>
+            </body></html>`);
+            pw.document.close();
+            setTimeout(() => pw.print(), 400);
+        }
+
+        // ============ INIT ============
+        window.addEventListener('DOMContentLoaded', () => {
+            initFirebase();
+            loadAllData();
+        });
+    </script>
+</body>
+</html>
