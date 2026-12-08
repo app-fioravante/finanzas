@@ -6,12 +6,14 @@
     <title>📊 Reporte General - Finanzas Pro</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
 
     <script>
         tailwind.config = {
-            theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } }
+            theme: { extend: { fontFamily: { sans: ['Plus Jakarta Sans', 'Segoe UI', 'sans-serif'] } } }
         }
     </script>
 
@@ -23,10 +25,10 @@
         body {
             background: #f1f5f9;
             background-image:
-                radial-gradient(circle at 10% 0%, rgba(99, 102, 241, 0.08) 0%, transparent 40%),
-                radial-gradient(circle at 90% 100%, rgba(139, 92, 246, 0.08) 0%, transparent 40%);
+                radial-gradient(circle at 10% 0%, rgba(59,130,246, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 90% 100%, rgba(6,182,212, 0.08) 0%, transparent 40%);
             min-height: 100vh;
-            font-family: 'Inter', sans-serif;
+            font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
             color: #1e293b;
         }
 
@@ -42,7 +44,7 @@
         }
 
         .gradient-text {
-            background: linear-gradient(135deg, #4f46e5 0%, #8b5cf6 50%, #ec4899 100%);
+            background: linear-gradient(135deg, #2563eb 0%, #06b6d4 50%, #ec4899 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -72,11 +74,11 @@
             white-space: nowrap;
         }
         .btn-primary {
-            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+            background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
             color: white;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            box-shadow: 0 4px 12px rgba(59,130,246, 0.3);
         }
-        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4); }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(59,130,246, 0.4); }
         .btn-secondary {
             background: #f8fafc;
             color: #334155;
@@ -105,8 +107,8 @@
         }
         .input-modern:focus {
             outline: none;
-            border-color: #6366f1;
-            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+            border-color: #3b82f6;
+            box-shadow: 0 0 0 3px rgba(59,130,246, 0.15);
         }
 
         .chart-container { position: relative; height: 480px; width: 100%; }
@@ -114,7 +116,7 @@
 
         .loader {
             border: 3px solid #e2e8f0;
-            border-top-color: #6366f1;
+            border-top-color: #3b82f6;
             border-radius: 50%;
             width: 44px; height: 44px;
             animation: spin 1s linear infinite;
@@ -128,7 +130,7 @@
         .fade-in { animation: fadeIn 0.5s ease; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .table-row:hover { background: rgba(99, 102, 241, 0.04); }
+        .table-row:hover { background: rgba(59,130,246, 0.04); }
 
         .toggle-group { display: inline-flex; background: #f1f5f9; border-radius: 12px; padding: 4px; gap: 4px; border: 1px solid #e2e8f0; }
         .toggle-btn {
@@ -143,17 +145,17 @@
             background: transparent;
         }
         .toggle-btn.active {
-            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
             color: white;
-            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+            box-shadow: 0 2px 8px rgba(59,130,246, 0.3);
         }
-        .toggle-btn:hover:not(.active) { color: #4f46e5; background: #ffffff; }
+        .toggle-btn:hover:not(.active) { color: #2563eb; background: #ffffff; }
 
         .log-entry {
             font-family: 'Courier New', monospace;
             font-size: 0.75rem;
             padding: 0.35rem 0.6rem;
-            border-left: 3px solid #6366f1;
+            border-left: 3px solid #3b82f6;
             background: #f8fafc;
             margin-bottom: 0.25rem;
             border-radius: 4px;
@@ -182,6 +184,28 @@
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ===== Estilo tomado de sistema-rf: azul→cian, píldoras, halos, tinte por color ===== */
+:root{--blue:#3b82f6;--cyan:#06b6d4;--line:#e2e8f0;--grad:linear-gradient(135deg,#3b82f6,#06b6d4)}
+body{font-family:"Plus Jakarta Sans","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased;color:#0f172a}
+h1,h2,h3{letter-spacing:-.03em}
+.bi{line-height:1;vertical-align:-.125em}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.view,.fade-in,.alert-modal-content,.edit-modal-content,#landing-page *{animation:none!important}.stat-card,.btn-modern{transition:none}}
+
+body{background-image:radial-gradient(circle at 10% 0%,rgba(59,130,246,.09),transparent 40%),radial-gradient(circle at 90% 100%,rgba(6,182,212,.09),transparent 40%)}
+.card-modern{border-radius:24px}
+.gradient-text{background:linear-gradient(135deg,#2563eb,#06b6d4)!important;-webkit-background-clip:text!important;background-clip:text!important;-webkit-text-fill-color:transparent}
+header .w-12.h-12{border-radius:14px;box-shadow:0 0 0 4px rgba(59,130,246,.14)!important}
+header{box-shadow:0 1px 2px rgba(15,23,42,.04)!important}
+.btn-modern,.btn-print,.toggle-group,.toggle-btn{border-radius:999px}
+.btn-primary{box-shadow:0 10px 24px -10px rgba(37,99,235,.6)}
+.stat-card{border-radius:24px;box-shadow:0 0 0 6px rgba(59,130,246,.06),0 24px 40px -24px rgba(15,23,42,.45)}
+.stat-card:hover{transform:translateY(-2px)}
+.input-modern{border:2px solid var(--line);border-radius:12px}
+.input-modern:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(59,130,246,.14)}
+.fade-in{animation:up .5s cubic-bezier(.2,.7,.2,1) both}
     </style>
 
     <!-- Firebase -->
@@ -196,8 +220,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
             <div class="flex flex-col md:flex-row justify-between items-center gap-4">
                 <div class="flex items-center space-x-3">
-                    <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white text-2xl shadow-lg" style="background: linear-gradient(135deg, #6366f1, #8b5cf6);">
-                        <i class="fas fa-chart-line"></i>
+                    <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white text-2xl shadow-lg" style="background: linear-gradient(135deg, #3b82f6, #06b6d4);">
+                        <i class="bi bi-graph-up-arrow"></i>
                     </div>
                     <div>
                         <h1 class="text-xl sm:text-2xl font-extrabold gradient-text">Reporte General</h1>
@@ -209,16 +233,16 @@
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <button onclick="testConnection()" class="btn-modern btn-secondary">
-                        <i class="fas fa-vial"></i> <span>Test</span>
+                        <i class="bi bi-plug-fill"></i> <span>Test</span>
                     </button>
                     <button onclick="loadAllData()" class="btn-modern btn-primary">
-                        <i class="fas fa-sync-alt"></i> <span>Actualizar</span>
+                        <i class="bi bi-arrow-repeat"></i> <span>Actualizar</span>
                     </button>
                     <button onclick="toggleDebug()" class="btn-modern btn-secondary">
-                        <i class="fas fa-bug"></i> <span>Debug</span>
+                        <i class="bi bi-bug-fill"></i> <span>Debug</span>
                     </button>
                     <button onclick="printFullReport()" class="btn-modern btn-print">
-                        <i class="fas fa-print"></i> <span>Imprimir todo</span>
+                        <i class="bi bi-printer-fill"></i> <span>Imprimir todo</span>
                     </button>
                 </div>
             </div>
@@ -230,11 +254,11 @@
         <div class="card-modern p-4">
             <div class="flex justify-between items-center mb-3">
                 <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600 flex items-center gap-2">
-                    <i class="fas fa-terminal text-emerald-500"></i> Consola de Diagnóstico
+                    <i class="bi bi-terminal-fill text-emerald-500"></i> Consola de Diagnóstico
                 </h3>
                 <div class="flex items-center gap-3">
                     <span id="auth-uid" class="text-xs text-slate-500 font-mono"></span>
-                    <button onclick="clearLog()" class="text-xs text-slate-400 hover:text-slate-700"><i class="fas fa-trash"></i> Limpiar</button>
+                    <button onclick="clearLog()" class="text-xs text-slate-400 hover:text-slate-700"><i class="bi bi-trash3"></i> Limpiar</button>
                 </div>
             </div>
             <div id="log-container" class="max-h-64 overflow-y-auto">
@@ -256,7 +280,7 @@
         <!-- Error -->
         <div id="error-container" class="hidden card-modern p-6 border-l-4 border-red-500">
             <div class="flex items-start gap-3">
-                <i class="fas fa-exclamation-circle text-3xl text-red-500 flex-shrink-0"></i>
+                <i class="bi bi-exclamation-circle-fill text-3xl text-red-500 flex-shrink-0"></i>
                 <div class="flex-1">
                     <h3 class="text-lg font-bold text-slate-800">Error de conexión</h3>
                     <p id="error-message" class="text-sm text-slate-600 mt-2 font-mono break-all"></p>
@@ -270,10 +294,10 @@
                     </div>
                     <div class="flex gap-2 mt-3">
                         <button onclick="loadAllData()" class="btn-modern btn-primary">
-                            <i class="fas fa-redo"></i> Reintentar
+                            <i class="bi bi-arrow-clockwise"></i> Reintentar
                         </button>
                         <button onclick="testConnection()" class="btn-modern btn-secondary">
-                            <i class="fas fa-vial"></i> Test
+                            <i class="bi bi-plug-fill"></i> Test
                         </button>
                     </div>
                 </div>
@@ -293,7 +317,7 @@
                             <p id="stat-count-income" class="text-xs opacity-80 mt-1">0 movimientos</p>
                         </div>
                         <div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
-                            <i class="fas fa-arrow-down"></i>
+                            <i class="bi bi-arrow-down"></i>
                         </div>
                     </div>
                 </div>
@@ -305,11 +329,11 @@
                             <p id="stat-count-expense" class="text-xs opacity-80 mt-1">0 movimientos</p>
                         </div>
                         <div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
-                            <i class="fas fa-arrow-up"></i>
+                            <i class="bi bi-arrow-up"></i>
                         </div>
                     </div>
                 </div>
-                <div class="stat-card" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); box-shadow: 0 10px 25px rgba(99,102,241,0.25);">
+                <div class="stat-card" style="background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%); box-shadow: 0 10px 25px rgba(59,130,246,0.25);">
                     <div class="flex justify-between items-start">
                         <div>
                             <p class="text-xs uppercase tracking-wider opacity-90 font-semibold">Balance Neto</p>
@@ -317,7 +341,7 @@
                             <p id="stat-total-records" class="text-xs opacity-80 mt-1">0 registros</p>
                         </div>
                         <div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
-                            <i class="fas fa-balance-scale"></i>
+                            <i class="bi bi-plus-slash-minus"></i>
                         </div>
                     </div>
                 </div>
@@ -329,7 +353,7 @@
                             <p id="stat-range" class="text-xs opacity-80 mt-1">Sin datos</p>
                         </div>
                         <div class="w-10 h-10 rounded-lg bg-white/20 flex items-center justify-center">
-                            <i class="fas fa-calendar-day"></i>
+                            <i class="bi bi-calendar-day"></i>
                         </div>
                     </div>
                 </div>
@@ -338,7 +362,7 @@
             <!-- Filters -->
             <div class="card-modern p-5 fade-in">
                 <h3 class="text-sm font-bold uppercase tracking-wider text-slate-600 mb-4 flex items-center gap-2">
-                    <i class="fas fa-filter text-indigo-500"></i> Filtros
+                    <i class="bi bi-funnel-fill text-blue-500"></i> Filtros
                 </h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                     <div>
@@ -363,24 +387,24 @@
                     </div>
                 </div>
                 <div class="flex flex-wrap gap-2 mt-4">
-                    <button onclick="setQuickRange('all')" class="btn-modern btn-secondary"><i class="fas fa-infinity"></i> Todo</button>
-                    <button onclick="setQuickRange('today')" class="btn-modern btn-secondary"><i class="fas fa-calendar-day"></i> Hoy</button>
-                    <button onclick="setQuickRange('week')" class="btn-modern btn-secondary"><i class="fas fa-calendar-week"></i> 7 días</button>
-                    <button onclick="setQuickRange('month')" class="btn-modern btn-secondary"><i class="fas fa-calendar-alt"></i> Este mes</button>
-                    <button onclick="setQuickRange('year')" class="btn-modern btn-secondary"><i class="fas fa-calendar"></i> Este año</button>
-                    <button onclick="clearFilters()" class="btn-modern btn-secondary"><i class="fas fa-times"></i> Limpiar</button>
+                    <button onclick="setQuickRange('all')" class="btn-modern btn-secondary"><i class="bi bi-infinity"></i> Todo</button>
+                    <button onclick="setQuickRange('today')" class="btn-modern btn-secondary"><i class="bi bi-calendar-day"></i> Hoy</button>
+                    <button onclick="setQuickRange('week')" class="btn-modern btn-secondary"><i class="bi bi-calendar-week"></i> 7 días</button>
+                    <button onclick="setQuickRange('month')" class="btn-modern btn-secondary"><i class="bi bi-calendar3"></i> Este mes</button>
+                    <button onclick="setQuickRange('year')" class="btn-modern btn-secondary"><i class="bi bi-calendar3"></i> Este año</button>
+                    <button onclick="clearFilters()" class="btn-modern btn-secondary"><i class="bi bi-x-lg"></i> Limpiar</button>
                 </div>
             </div>
 
             <!-- Chart toggle -->
             <div class="flex flex-wrap items-center justify-between gap-3 fade-in">
                 <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-                    <i class="fas fa-chart-area text-indigo-500"></i> Gráfico de Evolución
+                    <i class="bi bi-graph-up text-blue-500"></i> Gráfico de Evolución
                 </h3>
                 <div class="toggle-group">
-                    <button id="toggle-cumulative" class="toggle-btn active" onclick="setChartMode('cumulative')"><i class="fas fa-chart-line"></i> Acumulado</button>
-                    <button id="toggle-daily" class="toggle-btn" onclick="setChartMode('daily')"><i class="fas fa-chart-bar"></i> Diario</button>
-                    <button id="toggle-both" class="toggle-btn" onclick="setChartMode('both')"><i class="fas fa-layer-group"></i> Ambos</button>
+                    <button id="toggle-cumulative" class="toggle-btn active" onclick="setChartMode('cumulative')"><i class="bi bi-graph-up-arrow"></i> Acumulado</button>
+                    <button id="toggle-daily" class="toggle-btn" onclick="setChartMode('daily')"><i class="bi bi-bar-chart-fill"></i> Diario</button>
+                    <button id="toggle-both" class="toggle-btn" onclick="setChartMode('both')"><i class="bi bi-layers-fill"></i> Ambos</button>
                 </div>
             </div>
 
@@ -388,10 +412,10 @@
             <div class="card-modern p-4 sm:p-6 fade-in" id="card-main-chart">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                        <i class="fas fa-chart-line text-indigo-500"></i> Evolución General
+                        <i class="bi bi-graph-up-arrow text-blue-500"></i> Evolución General
                     </h3>
                     <button onclick="printSection('main')" class="btn-modern btn-print no-print-btn">
-                        <i class="fas fa-print"></i> Imprimir
+                        <i class="bi bi-printer-fill"></i> Imprimir
                     </button>
                 </div>
                 <div class="chart-container">
@@ -404,10 +428,10 @@
                 <div class="card-modern p-4 sm:p-6" id="card-expense-chart">
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                            <i class="fas fa-chart-pie text-red-500"></i> Distribución de Gastos
+                            <i class="bi bi-pie-chart-fill text-red-500"></i> Distribución de Gastos
                         </h3>
                         <button onclick="printSection('expense')" class="btn-modern btn-print no-print-btn">
-                            <i class="fas fa-print"></i> Imprimir
+                            <i class="bi bi-printer-fill"></i> Imprimir
                         </button>
                     </div>
                     <div class="chart-container" style="height: 340px;">
@@ -417,10 +441,10 @@
                 <div class="card-modern p-4 sm:p-6" id="card-income-chart">
                     <div class="flex justify-between items-center mb-4">
                         <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                            <i class="fas fa-chart-pie text-emerald-500"></i> Distribución de Ingresos
+                            <i class="bi bi-pie-chart-fill text-emerald-500"></i> Distribución de Ingresos
                         </h3>
                         <button onclick="printSection('income')" class="btn-modern btn-print no-print-btn">
-                            <i class="fas fa-print"></i> Imprimir
+                            <i class="bi bi-printer-fill"></i> Imprimir
                         </button>
                     </div>
                     <div class="chart-container" style="height: 340px;">
@@ -433,10 +457,10 @@
             <div class="card-modern p-4 sm:p-6 fade-in" id="card-monthly-chart">
                 <div class="flex justify-between items-center mb-4">
                     <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                        <i class="fas fa-chart-column text-indigo-500"></i> Comparativa Mensual
+                        <i class="bi bi-bar-chart-line-fill text-blue-500"></i> Comparativa Mensual
                     </h3>
                     <button onclick="printSection('monthly')" class="btn-modern btn-print no-print-btn">
-                        <i class="fas fa-print"></i> Imprimir
+                        <i class="bi bi-printer-fill"></i> Imprimir
                     </button>
                 </div>
                 <div class="chart-container" style="height: 380px;">
@@ -448,7 +472,7 @@
             <div class="card-modern overflow-hidden fade-in" id="card-table">
                 <div class="p-4 sm:p-6 border-b border-slate-100 flex flex-wrap justify-between items-center gap-3">
                     <h3 class="text-base font-bold text-slate-800 flex items-center gap-2">
-                        <i class="fas fa-list-ul text-indigo-500"></i> Detalle de Registros
+                        <i class="bi bi-list-ul text-blue-500"></i> Detalle de Registros
                     </h3>
                     <div class="flex items-center gap-3">
                         <div class="text-xs text-slate-500">
@@ -456,7 +480,7 @@
                             <span id="table-total" class="font-bold text-slate-800">0</span>
                         </div>
                         <button onclick="printSection('table')" class="btn-modern btn-print no-print-btn">
-                            <i class="fas fa-print"></i> Imprimir Tabla
+                            <i class="bi bi-printer-fill"></i> Imprimir Tabla
                         </button>
                     </div>
                 </div>
@@ -475,22 +499,22 @@
                     </table>
                 </div>
                 <div id="empty-table" class="hidden text-center py-12 text-slate-400">
-                    <i class="fas fa-inbox text-5xl mb-3 opacity-30"></i>
+                    <i class="bi bi-inbox-fill text-5xl mb-3 opacity-30"></i>
                     <p>No hay registros que coincidan con los filtros</p>
                 </div>
                 <div id="table-pagination" class="p-4 border-t border-slate-100 flex flex-wrap justify-between items-center gap-3">
                     <button onclick="changePage(-1)" id="btn-prev" class="btn-modern btn-secondary">
-                        <i class="fas fa-chevron-left"></i> Anterior
+                        <i class="bi bi-chevron-left"></i> Anterior
                     </button>
                     <span id="page-info" class="text-xs text-slate-500 font-semibold"></span>
                     <button onclick="changePage(1)" id="btn-next" class="btn-modern btn-secondary">
-                        Siguiente <i class="fas fa-chevron-right"></i>
+                        Siguiente <i class="bi bi-chevron-right"></i>
                     </button>
                 </div>
             </div>
 
             <div class="text-center py-4 text-xs text-slate-400">
-                <p><i class="fas fa-database mr-1"></i> Firestore: <span class="font-mono">finanzas-rf</span></p>
+                <p><i class="bi bi-database-fill mr-1"></i> Firestore: <span class="font-mono">finanzas-rf</span></p>
                 <p class="mt-1">Última actualización: <span id="last-update">-</span></p>
             </div>
         </div>
@@ -613,7 +637,7 @@
             entertainment: 'Entretenimiento', health: 'Salud',
             education: 'Educación', shopping: 'Compras'
         };
-        const CATEGORY_COLORS = ['#6366f1','#10b981','#f59e0b','#ef4444','#3b82f6','#ec4899','#a855f7','#14b8a6','#f97316','#84cc16','#06b6d4','#eab308','#8b5cf6','#f43f5e','#22c55e'];
+        const CATEGORY_COLORS = ['#3b82f6','#10b981','#f59e0b','#ef4444','#3b82f6','#ec4899','#a855f7','#14b8a6','#f97316','#84cc16','#06b6d4','#eab308','#06b6d4','#f43f5e','#22c55e'];
 
         function formatCurrency(a) {
             return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 2 }).format(parseFloat(a) || 0);
@@ -641,11 +665,11 @@
         function pickField(obj, ...keys) { for (const k of keys) if (obj[k] !== undefined && obj[k] !== null && obj[k] !== '') return obj[k]; return undefined; }
         function getCategoryLabel(c) { return categoryLabels[c] || c || 'Sin categoría'; }
         function showToast(msg, type = 'info') {
-            const colors = { info: 'linear-gradient(135deg,#6366f1,#8b5cf6)', success: 'linear-gradient(135deg,#10b981,#059669)', error: 'linear-gradient(135deg,#ef4444,#dc2626)', warning: 'linear-gradient(135deg,#f59e0b,#d97706)' };
-            const icons = { info: 'fa-info-circle', success: 'fa-check-circle', error: 'fa-times-circle', warning: 'fa-exclamation-triangle' };
+            const colors = { info: 'linear-gradient(135deg,#3b82f6,#06b6d4)', success: 'linear-gradient(135deg,#10b981,#059669)', error: 'linear-gradient(135deg,#ef4444,#dc2626)', warning: 'linear-gradient(135deg,#f59e0b,#d97706)' };
+            const icons = { info: 'bi-info-circle-fill', success: 'bi-check-circle-fill', error: 'bi-x-circle-fill', warning: 'bi-exclamation-triangle-fill' };
             const t = document.createElement('div');
             t.style.cssText = `position:fixed;top:20px;right:20px;z-index:9999;padding:1rem 1.5rem;border-radius:12px;color:white;font-weight:600;font-size:0.9rem;box-shadow:0 10px 30px rgba(0,0,0,0.15);background:${colors[type]};display:flex;align-items:center;gap:0.75rem;transform:translateX(400px);transition:transform 0.3s ease;max-width:90vw;`;
-            t.innerHTML = `<i class="fas ${icons[type]}"></i><span>${msg}</span>`;
+            t.innerHTML = `<i class="bi ${icons[type]}"></i><span>${msg}</span>`;
             document.body.appendChild(t);
             requestAnimationFrame(() => t.style.transform = 'translateX(0)');
             setTimeout(() => { t.style.transform = 'translateX(400px)'; setTimeout(() => t.remove(), 300); }, 3500);
@@ -836,7 +860,7 @@
             if (chartMode === 'cumulative' || chartMode === 'both') {
                 ds.push({ label: 'Ingresos Acumulados', data: cuI, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.08)', borderWidth: 3, fill: true, tension: 0.35, pointRadius: chartMode === 'both' ? 0 : 3, pointHoverRadius: 6, pointBackgroundColor: '#10b981', pointBorderColor: '#fff', pointBorderWidth: 2 });
                 ds.push({ label: 'Gastos Acumulados', data: cuE, borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,0.08)', borderWidth: 3, fill: true, tension: 0.35, pointRadius: chartMode === 'both' ? 0 : 3, pointHoverRadius: 6, pointBackgroundColor: '#ef4444', pointBorderColor: '#fff', pointBorderWidth: 2 });
-                ds.push({ label: 'Balance Acumulado', data: cuB, borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.1)', borderWidth: 4, fill: false, tension: 0.35, pointRadius: chartMode === 'both' ? 0 : 3, pointHoverRadius: 7, pointBackgroundColor: '#6366f1', pointBorderColor: '#fff', pointBorderWidth: 2 });
+                ds.push({ label: 'Balance Acumulado', data: cuB, borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.1)', borderWidth: 4, fill: false, tension: 0.35, pointRadius: chartMode === 'both' ? 0 : 3, pointHoverRadius: 7, pointBackgroundColor: '#3b82f6', pointBorderColor: '#fff', pointBorderWidth: 2 });
             }
             if (chartMode === 'daily' || chartMode === 'both') {
                 ds.push({ label: 'Ingresos Diarios', data: inc, borderColor: '#22c55e', backgroundColor: 'rgba(34,197,94,0.15)', borderWidth: chartMode === 'both' ? 2 : 3, fill: chartMode === 'daily', tension: 0.3, pointRadius: 4, pointHoverRadius: 6, pointBackgroundColor: '#22c55e', pointBorderColor: '#fff', pointBorderWidth: 2 });
@@ -851,12 +875,12 @@
                     animation: { duration: 400 },
                     interaction: { mode: 'index', intersect: false },
                     plugins: {
-                        legend: { position: 'top', labels: { color: '#334155', font: { size: 12, weight: '600', family: 'Inter' }, usePointStyle: true, padding: 16 } },
+                        legend: { position: 'top', labels: { color: '#334155', font: { size: 12, weight: '600', family: 'Plus Jakarta Sans' }, usePointStyle: true, padding: 16 } },
                         tooltip: { backgroundColor: 'rgba(15,23,42,0.95)', titleColor: '#fff', bodyColor: '#e2e8f0', padding: 12, cornerRadius: 10, callbacks: { label: c => ' ' + c.dataset.label + ': ' + formatCurrency(c.parsed.y) } }
                     },
                     scales: {
-                        x: { grid: { color: 'rgba(99,102,241,0.06)' }, ticks: { color: '#64748b', font: { size: 11, weight: '500' }, maxRotation: 45, autoSkip: true, maxTicksLimit: 15 } },
-                        y: { grid: { color: 'rgba(99,102,241,0.08)' }, ticks: { color: '#64748b', font: { size: 11, weight: '500' }, callback: v => Math.abs(v) >= 1000000 ? '$' + (v/1000000).toFixed(1) + 'M' : Math.abs(v) >= 1000 ? '$' + (v/1000).toFixed(0) + 'k' : '$' + v } }
+                        x: { grid: { color: 'rgba(59,130,246,0.06)' }, ticks: { color: '#64748b', font: { size: 11, weight: '500' }, maxRotation: 45, autoSkip: true, maxTicksLimit: 15 } },
+                        y: { grid: { color: 'rgba(59,130,246,0.08)' }, ticks: { color: '#64748b', font: { size: 11, weight: '500' }, callback: v => Math.abs(v) >= 1000000 ? '$' + (v/1000000).toFixed(1) + 'M' : Math.abs(v) >= 1000 ? '$' + (v/1000).toFixed(0) + 'k' : '$' + v } }
                     }
                 }
             });
@@ -888,7 +912,7 @@
                     responsive: true, maintainAspectRatio: false, cutout: '62%',
                     animation: { duration: 400 },
                     plugins: {
-                        legend: { position: 'right', labels: { color: '#334155', font: { size: 11, weight: '600', family: 'Inter' }, usePointStyle: true, padding: 10, generateLabels: function(chart) { const d = chart.data; if (d.labels.length && d.datasets.length) { const t = d.datasets[0].data.reduce((a,b) => a+b, 0); return d.labels.map((l, i) => { const v = d.datasets[0].data[i]; const p = t > 0 ? ((v/t)*100).toFixed(1) : 0; return { text: `${l} (${p}%)`, fillStyle: d.datasets[0].backgroundColor[i], strokeStyle: d.datasets[0].backgroundColor[i], lineWidth: 0, pointStyle: 'circle', hidden: false, index: i }; }); } return []; } } },
+                        legend: { position: 'right', labels: { color: '#334155', font: { size: 11, weight: '600', family: 'Plus Jakarta Sans' }, usePointStyle: true, padding: 10, generateLabels: function(chart) { const d = chart.data; if (d.labels.length && d.datasets.length) { const t = d.datasets[0].data.reduce((a,b) => a+b, 0); return d.labels.map((l, i) => { const v = d.datasets[0].data[i]; const p = t > 0 ? ((v/t)*100).toFixed(1) : 0; return { text: `${l} (${p}%)`, fillStyle: d.datasets[0].backgroundColor[i], strokeStyle: d.datasets[0].backgroundColor[i], lineWidth: 0, pointStyle: 'circle', hidden: false, index: i }; }); } return []; } } },
                         tooltip: { backgroundColor: 'rgba(15,23,42,0.95)', titleColor: '#fff', bodyColor: '#e2e8f0', padding: 12, cornerRadius: 10, callbacks: { label: c => { const t = c.dataset.data.reduce((a,b) => a+b, 0); const p = t > 0 ? ((c.parsed/t)*100).toFixed(1) : 0; return ' ' + formatCurrency(c.parsed) + ' (' + p + '%)'; } } }
                     }
                 }
@@ -918,7 +942,7 @@
                     datasets: [
                         { label: 'Ingresos', data: months.map(m => bm[m].income), backgroundColor: 'rgba(16,185,129,0.85)', borderRadius: 8, borderSkipped: false },
                         { label: 'Gastos', data: months.map(m => bm[m].expense), backgroundColor: 'rgba(239,68,68,0.85)', borderRadius: 8, borderSkipped: false },
-                        { label: 'Balance', data: months.map(m => bm[m].income - bm[m].expense), type: 'line', borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.15)', borderWidth: 3, tension: 0.3, pointRadius: 5, pointHoverRadius: 7, pointBackgroundColor: '#6366f1', pointBorderColor: '#fff', pointBorderWidth: 2, fill: false }
+                        { label: 'Balance', data: months.map(m => bm[m].income - bm[m].expense), type: 'line', borderColor: '#3b82f6', backgroundColor: 'rgba(59,130,246,0.15)', borderWidth: 3, tension: 0.3, pointRadius: 5, pointHoverRadius: 7, pointBackgroundColor: '#3b82f6', pointBorderColor: '#fff', pointBorderWidth: 2, fill: false }
                     ]
                 },
                 options: {
@@ -926,12 +950,12 @@
                     animation: { duration: 400 },
                     interaction: { mode: 'index', intersect: false },
                     plugins: {
-                        legend: { position: 'top', labels: { color: '#334155', font: { size: 12, weight: '600', family: 'Inter' }, usePointStyle: true, padding: 16 } },
+                        legend: { position: 'top', labels: { color: '#334155', font: { size: 12, weight: '600', family: 'Plus Jakarta Sans' }, usePointStyle: true, padding: 16 } },
                         tooltip: { backgroundColor: 'rgba(15,23,42,0.95)', titleColor: '#fff', bodyColor: '#e2e8f0', padding: 12, cornerRadius: 10, callbacks: { label: c => ' ' + c.dataset.label + ': ' + formatCurrency(c.parsed.y) } }
                     },
                     scales: {
                         x: { grid: { display: false }, ticks: { color: '#64748b', font: { size: 11, weight: '500' } } },
-                        y: { grid: { color: 'rgba(99,102,241,0.08)' }, ticks: { color: '#64748b', font: { size: 11, weight: '500' }, callback: v => Math.abs(v) >= 1000000 ? '$' + (v/1000000).toFixed(1) + 'M' : Math.abs(v) >= 1000 ? '$' + (v/1000).toFixed(0) + 'k' : '$' + v } }
+                        y: { grid: { color: 'rgba(59,130,246,0.08)' }, ticks: { color: '#64748b', font: { size: 11, weight: '500' }, callback: v => Math.abs(v) >= 1000000 ? '$' + (v/1000000).toFixed(1) + 'M' : Math.abs(v) >= 1000 ? '$' + (v/1000).toFixed(0) + 'k' : '$' + v } }
                     }
                 }
             });
@@ -962,7 +986,7 @@
                 const isInc = t.type === 'income';
                 row.innerHTML = `
                     <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-600 font-medium">${formatDate(t.date)}</td>
-                    <td class="px-4 py-3 whitespace-nowrap"><span class="badge ${isInc ? 'badge-income' : 'badge-expense'}"><i class="fas fa-${isInc ? 'arrow-down' : 'arrow-up'}"></i> ${isInc ? 'Ingreso' : 'Gasto'}</span></td>
+                    <td class="px-4 py-3 whitespace-nowrap"><span class="badge ${isInc ? 'badge-income' : 'badge-expense'}"><i class="bi bi-${isInc ? 'arrow-down' : 'arrow-up'}"></i> ${isInc ? 'Ingreso' : 'Gasto'}</span></td>
                     <td class="px-4 py-3 whitespace-nowrap text-sm text-slate-700">${getCategoryLabel(t.category)}</td>
                     <td class="px-4 py-3 text-sm text-slate-700 max-w-xs truncate" title="${t.description}">${t.description}</td>
                     <td class="px-4 py-3 whitespace-nowrap text-sm font-bold text-right ${isInc ? 'text-emerald-600' : 'text-red-600'}">${isInc ? '+' : '-'} ${formatCurrency(t.amount)}</td>
@@ -1065,7 +1089,7 @@
                     <div class="summary-item"><span>Registros:</span><b>${filteredData.length}</b></div>
                     <div class="summary-item"><span>Ingresos:</span><b style="color:#059669;">${formatCurrency(ti)}</b></div>
                     <div class="summary-item"><span>Gastos:</span><b style="color:#dc2626;">${formatCurrency(te)}</b></div>
-                    <div class="summary-item"><span>Balance:</span><b style="color:#4f46e5;">${formatCurrency(bal)}</b></div>
+                    <div class="summary-item"><span>Balance:</span><b style="color:#2563eb;">${formatCurrency(bal)}</b></div>
                 </div>
                 <table>
                     <thead><tr><th>Fecha</th><th>Tipo</th><th>Categoría</th><th>Descripción</th><th style="text-align:right;">Monto</th></tr></thead>
@@ -1095,14 +1119,14 @@
                     <style>
                         * { box-sizing: border-box; }
                         body { font-family: 'Segoe UI', Arial, sans-serif; margin: 25px; color: #1e293b; }
-                        .header { border-bottom: 3px solid #6366f1; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
+                        .header { border-bottom: 3px solid #3b82f6; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
                         .brand { display: flex; align-items: center; gap: 12px; }
-                        .brand-icon { width: 42px; height: 42px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; }
-                        h1 { color: #4f46e5; margin: 0; font-size: 22px; }
+                        .brand-icon { width: 42px; height: 42px; background: linear-gradient(135deg, #3b82f6, #06b6d4); color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; }
+                        h1 { color: #2563eb; margin: 0; font-size: 22px; }
                         h2 { color: #1e293b; margin: 0; font-size: 17px; font-weight: 600; }
                         .meta { color: #64748b; font-size: 11px; text-align: right; }
                         .meta div { margin-bottom: 2px; }
-                        .subtitle { color: #475569; font-size: 13px; margin-bottom: 15px; padding: 8px 12px; background: #f1f5f9; border-radius: 8px; border-left: 3px solid #6366f1; }
+                        .subtitle { color: #475569; font-size: 13px; margin-bottom: 15px; padding: 8px 12px; background: #f1f5f9; border-radius: 8px; border-left: 3px solid #3b82f6; }
                         .chart-box { margin: 20px 0; page-break-inside: avoid; text-align: center; }
                         .chart-box img { max-width: 100%; height: auto; max-height: 600px; }
                         table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 12px; }
@@ -1196,22 +1220,22 @@
             pw.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><title>Reporte Completo - Finanzas Pro</title><style>
                 * { box-sizing: border-box; }
                 body { font-family: 'Segoe UI', Arial, sans-serif; margin: 25px; color: #1e293b; }
-                .header { border-bottom: 3px solid #6366f1; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
+                .header { border-bottom: 3px solid #3b82f6; padding-bottom: 12px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 10px; }
                 .brand { display: flex; align-items: center; gap: 12px; }
-                .brand-icon { width: 42px; height: 42px; background: linear-gradient(135deg, #6366f1, #8b5cf6); color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; }
-                h1 { color: #4f46e5; margin: 0; font-size: 22px; }
+                .brand-icon { width: 42px; height: 42px; background: linear-gradient(135deg, #3b82f6, #06b6d4); color: white; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: bold; }
+                h1 { color: #2563eb; margin: 0; font-size: 22px; }
                 h2 { color: #1e293b; margin: 0; font-size: 17px; font-weight: 600; }
                 .meta { color: #64748b; font-size: 11px; text-align: right; }
                 .meta div { margin-bottom: 2px; }
-                .subtitle { color: #475569; font-size: 13px; margin-bottom: 15px; padding: 8px 12px; background: #f1f5f9; border-radius: 8px; border-left: 3px solid #6366f1; }
+                .subtitle { color: #475569; font-size: 13px; margin-bottom: 15px; padding: 8px 12px; background: #f1f5f9; border-radius: 8px; border-left: 3px solid #3b82f6; }
                 .stats-row { display: flex; gap: 12px; flex-wrap: wrap; margin: 20px 0; }
                 .stat-pill { flex: 1; min-width: 180px; padding: 15px; border-radius: 12px; color: white; }
                 .stat-label { font-size: 11px; text-transform: uppercase; opacity: 0.9; font-weight: 700; letter-spacing: 0.5px; }
                 .stat-value { font-size: 22px; font-weight: 800; margin-top: 5px; }
                 .s-income { background: linear-gradient(135deg, #10b981, #059669); }
                 .s-expense { background: linear-gradient(135deg, #ef4444, #dc2626); }
-                .s-balance { background: linear-gradient(135deg, #6366f1, #8b5cf6); }
-                .section-title { color: #4f46e5; margin-top: 30px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; font-size: 16px; }
+                .s-balance { background: linear-gradient(135deg, #3b82f6, #06b6d4); }
+                .section-title { color: #2563eb; margin-top: 30px; border-bottom: 2px solid #e2e8f0; padding-bottom: 8px; font-size: 16px; }
                 .chart-box { margin: 20px 0; page-break-inside: avoid; text-align: center; }
                 .chart-box img { max-width: 100%; height: auto; max-height: 550px; }
                 table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 12px; }
